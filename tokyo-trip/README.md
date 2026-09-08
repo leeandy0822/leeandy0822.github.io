@@ -2,13 +2,24 @@
 
 以 **KOKO Hotel Premier 日本橋濱町** 為基地的 iPhone 旅伴 App（2026/9/11–9/15）。
 
-## 推薦：iPhone 單檔（不用伺服器）
+## iPhone 獨立使用（推薦）
 
-直接把 [`東京五日行.html`](./東京五日行.html) AirDrop 到 iPhone，用 **檔案 → Safari** 開啟即可（約 2.8 MB，CSS／JS／景點圖已內嵌）。
+**線上版（HTTPS，可離線、可加主畫面）：**  
+https://leeandy0822.github.io/tokyo-trip/
 
-完整步驟與 `file://` 限制見 **[`IPHONE單檔.md`](./IPHONE單檔.md)**。
+### 加入主畫面（像 App）
 
-重新打包：`node scripts/build-single.mjs`
+1. 用 **Safari**（不要用 Chrome）開啟上面網址  
+2. 等頁面完整載入一次（讓 Service Worker 預快取行程／景點圖）  
+3. 點底部分享 → **加入主畫面**  
+4. 名稱確認為「東京五日行」後加入  
+
+之後可離線開啟主畫面圖示（地圖連結仍需網路）。不需筆電、不需 App Store。
+
+### 備援：單檔 HTML（無 HTTPS）
+
+若暫時沒有網路部署，可把 [`東京五日行.html`](./東京五日行.html) AirDrop 到 iPhone，用 **檔案 → Safari** 開啟。步驟見 [`IPHONE單檔.md`](./IPHONE單檔.md)。  
+注意：`file://` 沒有完整 PWA／加入主畫面較不穩定。
 
 ## 開發用本機伺服器（可選）
 
@@ -19,15 +30,22 @@ python3 -m http.server 8765
 
 瀏覽器打開：http://127.0.0.1:8765/
 
-請用 **Safari**（加入主畫面需要 Safari，不要用 Chrome）。
+## 重新部署到 GitHub Pages
 
-## 安裝到 iPhone（HTTPS／區網伺服器）
+內容推送到既有站台 `leeandy0822.github.io` 的 `tokyo-trip/`：
 
-1. 用 Safari 開啟上述網址（或部署後的 HTTPS 網址）
-2. 點底部分享 → **加入主畫面**
-3. 名稱確認為「東京五日行」後加入
-
-同 Wi‑Fi 下可用電腦 IP（例如 `http://192.168.x.x:8765/`）給同行開啟。**日常旅遊請優先用單檔 HTML，不必開伺服器。**
+```bash
+SRC="$(pwd)/tokyo-travel-app"
+DEST="/tmp/leeandy0822.github.io"
+git clone git@github.com:leeandy0822/leeandy0822.github.io.git "$DEST"   # 若尚未 clone
+rsync -a --delete \
+  --exclude '東京五日行.html' --exclude 'scripts' --exclude 'IPHONE單檔.md' \
+  --exclude 'DESIGN.md' --exclude '.DS_Store' --exclude 'netlify.toml' \
+  --exclude '.build-thumbs' \
+  "$SRC/" "$DEST/tokyo-trip/"
+touch "$DEST/.nojekyll" "$DEST/tokyo-trip/.nojekyll"
+cd "$DEST" && git add tokyo-trip .nojekyll && git commit -m "Update tokyo-trip PWA" && git push
+```
 
 ## 功能分頁
 
@@ -42,11 +60,9 @@ python3 -m http.server 8765
 
 見同層目錄 [`tokyo-travel-expo/README.md`](../tokyo-travel-expo/README.md)：用 **Expo Go** 掃碼全螢幕開啟本旅伴。
 
-
 ## 主要檔案
 
-- **`東京五日行.html`** — iPhone 單檔交付（由 `scripts/build-single.mjs` 產生）
-- `IPHONE單檔.md` — AirDrop／Safari 步驟
-- `index.html` / `styles.css` / `manifest.webmanifest` / `sw.js` — 開發用多檔版
+- **線上 PWA**：`index.html` / `styles.css` / `manifest.webmanifest` / `sw.js`
+- **`東京五日行.html`** — 離線單檔備援（`node scripts/build-single.mjs`）
 - `js/data.js` — 共享資料
 - `js/plan.js` · `js/shell.js` · `js/itinerary.js` · `js/food.js` · `js/checklist-transit.js`
