@@ -1,0 +1,247 @@
+{
+  "storageKey": "tokyo-trip-checklist-v1",
+  "groups": [
+    {
+      "id": "docs",
+      "titleZh": "證件與入境手續",
+      "items": [
+        {
+          "id": "passport",
+          "labelZh": "護照",
+          "hintZh": "確認效期足夠（建議剩餘 6 個月以上），影印或雲端備份一頁"
+        },
+        {
+          "id": "visa_entry",
+          "labelZh": "簽證／免簽資格確認",
+          "hintZh": "台灣護照通常免簽短期觀光；再確認停留天數與規定"
+        },
+        {
+          "id": "visit_japan_web",
+          "labelZh": "Visit Japan Web 入境事前登錄",
+          "hintZh": "填寫入境・海關・防疫相關資料，出發前取得 QR 碼截圖備存"
+        },
+        {
+          "id": "immigration_forms",
+          "labelZh": "入境／海關相關表格或電子手續",
+          "hintZh": "若航空公司或機場仍要求紙本，預留填寫時間；優先完成電子登錄"
+        },
+        {
+          "id": "return_ticket",
+          "labelZh": "來回機票／登機證",
+          "hintZh": "線上值機完成後下載離線登機證；回程票資訊入境可能會問"
+        },
+        {
+          "id": "hotel_booking",
+          "labelZh": "酒店預約確認信",
+          "hintZh": "KOKO Hotel Premier 日本橋濱町：地址與確認編號截圖／離線保存"
+        },
+        {
+          "id": "travel_insurance",
+          "labelZh": "旅遊保險保單",
+          "hintZh": "含海外醫療；保單號與緊急聯絡電話存手機"
+        },
+        {
+          "id": "id_copy",
+          "labelZh": "身分證件備用影本",
+          "hintZh": "護照個資頁影本與數位備份分開放"
+        }
+      ]
+    },
+    {
+      "id": "comms",
+      "titleZh": "通訊・SIM／eSIM・網路",
+      "items": [
+        {
+          "id": "sim_esim",
+          "labelZh": "日本 SIM 卡或 eSIM",
+          "hintZh": "出發前開通／安裝；確認啟用日涵蓋 9/11–9/15，落地可上網"
+        },
+        {
+          "id": "sim_pin_apk",
+          "labelZh": "SIM 說明與客服資訊",
+          "hintZh": "APN、啟用步驟、客服 LINE／信箱截圖；實體卡備小針開卡槽"
+        },
+        {
+          "id": "pocket_wifi",
+          "labelZh": "口袋 WiFi（若不用 SIM）",
+          "hintZh": "取機地點、營業時間、歸還方式確認"
+        },
+        {
+          "id": "roaming_off",
+          "labelZh": "關閉原門號高額漫遊（可選）",
+          "hintZh": "改用日本 SIM／eSIM 時關閉數據漫遊，避免雙重扣款"
+        },
+        {
+          "id": "apps_ready",
+          "labelZh": "必要 App 已安裝並登入",
+          "hintZh": "Google Maps、翻譯、航空公司、酒店、Suica／Wallet、Visit Japan Web"
+        },
+        {
+          "id": "offline_maps",
+          "labelZh": "離線地圖／酒店釘選",
+          "hintZh": "下載東京離線區；釘選酒店與機場路線"
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "titleZh": "金錢與支付",
+      "items": [
+        {
+          "id": "jpy_cash",
+          "labelZh": "日圓現金",
+          "hintZh": "小面額方便自動販賣機、小吃攤；機場或市區再補也可"
+        },
+        {
+          "id": "credit_cards",
+          "labelZh": "信用卡（建議兩張）",
+          "hintZh": "通知銀行出國消費；備一張主卡＋一張備用"
+        },
+        {
+          "id": "suica_pasmo",
+          "labelZh": "Suica／PASMO（實體或 Apple Wallet）",
+          "hintZh": "iPhone 可加 Wallet Suica；預先儲值較省事"
+        },
+        {
+          "id": "emergency_cash",
+          "labelZh": "緊急備用金／第二支付方式",
+          "hintZh": "與日常錢包分開放置"
+        }
+      ]
+    },
+    {
+      "id": "gadgets",
+      "titleZh": "電子設備與轉接",
+      "items": [
+        {
+          "id": "phone_charger",
+          "labelZh": "手機充電器＋傳輸線",
+          "hintZh": "隨身行李必帶，勿全放托運"
+        },
+        {
+          "id": "jp_adapter",
+          "labelZh": "日本兩腳轉接頭／延長線",
+          "hintZh": "日本多為 A 型插座；多孔延長線飯店很實用"
+        },
+        {
+          "id": "power_bank",
+          "labelZh": "行動電源",
+          "hintZh": "確認航空公司 Wh 限制；放隨身行李"
+        },
+        {
+          "id": "earphones",
+          "labelZh": "耳機",
+          "hintZh": "飛機與地鐵用"
+        },
+        {
+          "id": "extra_cable",
+          "labelZh": "備用充電線",
+          "hintZh": "一人一條以上較安心"
+        }
+      ]
+    },
+    {
+      "id": "packing",
+      "titleZh": "行李・衣物・日用品",
+      "items": [
+        {
+          "id": "clothes_sep",
+          "labelZh": "9 月東京衣物",
+          "hintZh": "仍偏熱濕；短袖為主＋一件薄外套／防曬"
+        },
+        {
+          "id": "walking_shoes",
+          "labelZh": "好走的鞋子",
+          "hintZh": "秋葉原、澀谷、江之島步行量大"
+        },
+        {
+          "id": "umbrella",
+          "labelZh": "摺疊傘／輕便雨具",
+          "hintZh": "依 9/11–9/15 預報調整；梅雨後仍可能陣雨"
+        },
+        {
+          "id": "toiletries",
+          "labelZh": "盥洗用品與隱形眼鏡",
+          "hintZh": "液體遵守登機規定；隱形眼鏡藥水可托運"
+        },
+        {
+          "id": "meds",
+          "labelZh": "個人常備藥",
+          "hintZh": "腸胃、止痛、過敏、處方藥＋處方箋影本"
+        },
+        {
+          "id": "mask_wipes",
+          "labelZh": "口罩、濕紙巾、衛生紙",
+          "hintZh": "地鐵與廁所很實用"
+        },
+        {
+          "id": "laundry_bag",
+          "labelZh": "束口袋／洗衣袋",
+          "hintZh": "髒衣與乾衣分開"
+        }
+      ]
+    },
+    {
+      "id": "flight_day",
+      "titleZh": "9/11 起飛當日",
+      "items": [
+        {
+          "id": "airport_time",
+          "labelZh": "預留足夠到機場時間",
+          "hintZh": "國際線建議起飛前 3 小時到達；含安檢與入境手續緩衝"
+        },
+        {
+          "id": "boarding_pass",
+          "labelZh": "登機證已下載／列印",
+          "hintZh": "離線可開；護照姓名一致"
+        },
+        {
+          "id": "carry_on_rules",
+          "labelZh": "隨身行李液體／電池合規",
+          "hintZh": "100ml 規則、行動電源不可托運"
+        },
+        {
+          "id": "hotel_address_card",
+          "labelZh": "酒店中英文地址備存",
+          "hintZh": "給計程車／迷路時用：Koko Hotel Premier Nihonbashi Hamacho"
+        },
+        {
+          "id": "home_security",
+          "labelZh": "出門前家中檢查",
+          "hintZh": "瓦斯、電源、門窗、垃圾、植物澆水、停自動扣款通知"
+        },
+        {
+          "id": "emergency_contacts",
+          "labelZh": "緊急聯絡人與使館資訊",
+          "hintZh": "家人電話、保險熱線、駐日代表處／辦事處資訊"
+        }
+      ]
+    },
+    {
+      "id": "japan_arrival",
+      "titleZh": "抵日後立刻做",
+      "items": [
+        {
+          "id": "activate_sim",
+          "labelZh": "啟用 SIM／eSIM 並測速",
+          "hintZh": "飛機降落後開啟數據；確認 Maps 可用"
+        },
+        {
+          "id": "suica_topup",
+          "labelZh": "幫 Suica／交通卡加值",
+          "hintZh": "機場或車站加值；先確保能進出閘門"
+        },
+        {
+          "id": "route_to_hotel",
+          "labelZh": "確認機場 → 濱町酒店路線",
+          "hintZh": "成田／羽田轉乘＋人形町／濱町／水天宮前下車"
+        },
+        {
+          "id": "vjw_qr_ready",
+          "labelZh": "Visit Japan Web QR 已備好過關",
+          "hintZh": "螢幕亮度調高；截圖備援"
+        }
+      ]
+    }
+  ]
+}

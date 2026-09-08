@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B1B3A" />
+  <meta name="description" content="東京五日行旅伴：以日本橋濱町 KOKO 酒店為基地，含行程、美食、清單與交通。" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="東京五日行" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>東京五日行｜日本橋濱町旅伴</title>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">東</div>
+        <div class="brand-text">
+          <h1>東京五日行</h1>
+          <p>9/11–9/15 · 日本橋濱町基地</p>
+        </div>
+      </div>
+      <button type="button" class="share-btn" id="shareBtn" aria-label="分享給同行">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v14"/></svg>
+        分享
+      </button>
+    </header>
+
+    <section class="hero" id="homeHero">
+      <div id="heroGreeting" class="hero-greeting"></div>
+    </section>
+
+    <!-- 行程 -->
+    <section class="panel active" id="panel-itinerary" data-panel="itinerary" aria-label="行程" role="tabpanel">
+      <div class="section-title">
+        <h3>五日行程</h3>
+        <small>看時程；景點詳情與改 Day 在「景點」</small>
+      </div>
+      <p class="weather-disclaimer">天氣為出發前預報概況，請於出發當日再確認。可在「景點」把任一景點指到 Day1–5（含 teamLab／台場）。</p>
+      <div id="weatherStrip" class="weather-strip" aria-label="五日天氣"></div>
+      <div class="day-accordion" id="dayAccordion"></div>
+    </section>
+
+    <!-- 景點一覽＋安排 -->
+    <section class="panel" id="panel-spots" data-panel="spots" aria-label="景點" role="tabpanel" hidden>
+      <div class="section-title">
+        <h3>景點池・安排到哪天</h3>
+        <small>點 D1–D5 或「不排」；含可選 teamLab／台場</small>
+      </div>
+      <div class="cat-tabs" id="spotDayFilter" role="tablist" aria-label="依 Day 篩選"></div>
+      <div id="spotsRoot" class="spots-catalog"></div>
+      <div class="reset-row">
+        <button type="button" class="reset-btn" id="resetSpotPlan">恢復建議安排</button>
+      </div>
+      <p class="fine-print">河口湖／忠霊塔因土砂風險不在可選池。安排會存在本機。</p>
+    </section>
+
+    <!-- 美食 -->
+    <section class="panel" id="panel-food" data-panel="food" aria-label="美食" role="tabpanel" hidden>
+      <div class="section-title">
+        <h3>順路美食・各類 10 家</h3>
+        <small>酒店近／駅ナカ／景點</small>
+      </div>
+      <div class="cat-tabs" id="catTabs" role="tablist" aria-label="美食分類">
+        <button type="button" class="cat-tab active" data-cat="all" role="tab" aria-selected="true">全部</button>
+        <button type="button" class="cat-tab" data-cat="ekinaka" role="tab" aria-selected="false">東京駅</button>
+        <button type="button" class="cat-tab" data-cat="ramen" role="tab" aria-selected="false">拉麵10</button>
+        <button type="button" class="cat-tab" data-cat="sushi" role="tab" aria-selected="false">壽司10</button>
+        <button type="button" class="cat-tab" data-cat="yakiniku" role="tab" aria-selected="false">燒肉10</button>
+        <button type="button" class="cat-tab" data-cat="specialty" role="tab" aria-selected="false">特色10</button>
+      </div>
+      <div id="foodGrids"></div>
+      <p class="fine-print">拉麵／壽司／燒肉／特色各 10 家，另含東京駅地下。評分會變動，出發前再確認營業與排隊。</p>
+    </section>
+
+    <!-- 清單 -->
+    <section class="panel" id="panel-checklist" data-panel="checklist" aria-label="清單" role="tabpanel" hidden>
+      <div class="section-title">
+        <h3>9/11 起飛前清單</h3>
+        <small>護照・SIM・入境・行李均可勾</small>
+      </div>
+      <div class="check-progress">
+        <div class="progress-ring" id="progressRing" style="--p:0"><span id="progressPct">0%</span></div>
+        <p><strong id="progressLabel">尚未開始</strong>含 Visit Japan Web、SIM／eSIM；勾選存在本機</p>
+      </div>
+      <div id="checklistRoot"></div>
+      <div class="reset-row">
+        <button type="button" class="reset-btn" id="resetChecklist">清除全部勾選</button>
+      </div>
+    </section>
+
+    <!-- 交通：靜態殼；Module D 可覆寫細節 -->
+    <section class="panel" id="panel-transit" data-panel="transit" aria-label="交通" role="tabpanel" hidden>
+      <div class="section-title">
+        <h3>交通基地卡</h3>
+        <small>相對酒店出發</small>
+      </div>
+
+      <div class="transit-card">
+        <h4>酒店最近車站</h4>
+        <ul>
+          <li><span class="line-pill line-shinjuku">都營新宿</span>濱町站 A2 · 步行約 1 分（直達新宿方向）</li>
+          <li><span class="line-pill line-hibiya">日比谷</span><span class="line-pill line-asakusa">淺草</span>人形町站 · 步行約 6 分（秋葉原／上野／機場方便）</li>
+          <li><span class="line-pill line-hanzomon">半藏門</span>水天宮前站 · 步行約 8–10 分（直達澀谷；連 T-CAT）</li>
+        </ul>
+      </div>
+
+      <div class="transit-card">
+        <h4>常用轉乘提示</h4>
+        <ul>
+          <li><strong>秋葉原</strong>：人形町搭日比谷線 → 秋葉原（約 1 站）</li>
+          <li><strong>上野</strong>：人形町日比谷線 → 上野，或淺草線轉乘</li>
+          <li><strong>澀谷／明治神宮</strong>：水天宮前半藏門線直達澀谷；明治神宮前（原宿）同線</li>
+          <li><strong>新宿</strong>：濱町都營新宿線直達；或 JR 山手線</li>
+          <li><strong>江之島</strong>：先到東京／品川／新宿搭 JR → 藤澤轉江之島電鐵，或小田急至片瀨江之島</li>
+        </ul>
+      </div>
+
+      <div class="transit-card">
+        <h4>票券建議</h4>
+        <ul>
+          <li>手機 Suica／PASMO（Apple Wallet）最省事；實體 IC 亦可</li>
+          <li>江之島日歸可考慮小田急箱根 Freepass（視路線）或一般 IC 搭乘</li>
+          <li>Google Maps／Yahoo!乗換案内 查即時轉乘</li>
+        </ul>
+      </div>
+
+      <div class="share-sheet">
+        <strong>分享給同伴</strong>
+        <ol>
+          <li>點右上角「分享」→ 用 iOS 分享表傳送連結</li>
+          <li>若無法分享，右上角分享會改為複製網址，可貼到 LINE／訊息</li>
+        </ol>
+      </div>
+    </section>
+  </div>
+
+  <nav class="tabbar" role="tablist" aria-label="主選單">
+    <button type="button" class="tab active" data-tab="itinerary" role="tab" aria-selected="true" aria-controls="panel-itinerary">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+      行程
+    </button>
+    <button type="button" class="tab" data-tab="spots" role="tab" aria-selected="false" aria-controls="panel-spots">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7z"/><circle cx="12" cy="9" r="2.5" fill="none"/></svg>
+      景點
+    </button>
+    <button type="button" class="tab" data-tab="food" role="tab" aria-selected="false" aria-controls="panel-food">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9z"/><path d="M12 3c-2 2-4 3.5-4 6h8c0-2.5-2-4-4-6z"/></svg>
+      美食
+    </button>
+    <button type="button" class="tab" data-tab="checklist" role="tab" aria-selected="false" aria-controls="panel-checklist">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      清單
+    </button>
+    <button type="button" class="tab" data-tab="transit" role="tab" aria-selected="false" aria-controls="panel-transit">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="12" rx="2"/><path d="M8 21h8M12 15v6M8 7h.01M12 7h.01M16 7h.01"/></svg>
+      交通
+    </button>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/plan.js"></script>
+  <script src="js/shell.js" defer></script>
+  <script src="js/itinerary.js" defer></script>
+  <script src="js/food.js" defer></script>
+  <script src="js/checklist-transit.js" defer></script>
+</body>
+</html>

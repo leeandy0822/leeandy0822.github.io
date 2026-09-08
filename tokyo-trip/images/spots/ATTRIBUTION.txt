@@ -1,0 +1,22 @@
+Spot photos are locally cached thumbnails from Wikimedia Commons
+(free licenses: CC BY / CC BY-SA / public domain as listed on each file page).
+
+Sources (Commons file titles):
+- akihabara.jpg — Akiba denkigai.jpg
+- nihonbashi.jpg — Nihonbashi 12.jpg
+- tokyo-station.jpg — Marunouchi & Tokyo Station 1.jpg
+- enoshima.jpg — Island Enoshima. The Fuji can be seen far away.jpg
+- hideout-sauna.jpg — Katase West Beach 2018.jpg (nearby Katase coast)
+- ueno.jpg — April 2009, hanami in Ueno Park -21771.jpeg
+- sensoji.jpg — Senso-ji Temple @ Asakusa (13824517393).jpg
+- meiji-jingu.jpg — Meiji-jingu-pathway.jpg
+- yoyogi-park.jpg — Yoyogi Park @ Tokyo (13406878405).jpg
+- omotesando.jpg — Sunday evening in Omotesando -32107.jpeg
+- shibuya-sky.jpg — Shibuya Scramble Square 2.jpg
+- shibuya.jpg — Tokyo Shibuya Scramble Crossing 2018-10-09.jpg
+- teamlab-planets.jpg — Teamlab toyosu.jpg
+- odaiba.jpg — Rainbow Bridge, Tokyo, South view from Odaiba 20190419 1.jpg
+- shinjuku-gyoen.jpg — Wooden footbridge in Shinjuku Gyoen National Garden, Tokyo, Japan, a sunny day with blue sky.jpg
+- shinjuku.jpg — Nishi Shinjuku Japan at night.JPG
+
+See https://commons.wikimedia.org/ for full license text and author credits.
